@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Crossword 20/10 — PHUNUVIETNAM</title>
+    <title>Crossword 20/10</title>
     <style>
       :root {
         --bg1: #2a153b;
@@ -56,7 +56,7 @@
         width: min(1200px, 100%);
         display: grid;
         gap: 12px;
-        grid-template-columns: 1fr 300px; /* sidebar gọn */
+        grid-template-columns: 1fr 300px;
       }
       @media (max-width: 1024px) {
         .app {
@@ -145,11 +145,12 @@
         display: flex;
         justify-content: center;
         align-items: flex-start;
-        overflow: hidden;
+        overflow: visible; /* <— sửa từ hidden */
+        padding-left: 66px; /* <— chừa chỗ cho cột số hàng */
       }
       .rowLabels {
         position: absolute;
-        left: -40px;
+        left: 0; /* <— sửa từ -40px */
         top: 10px;
         display: grid;
         grid-template-rows: repeat(var(--rows), var(--size));
@@ -254,7 +255,6 @@
         }
       }
 
-      /* Dải vàng cột từ khóa */
       .surpriseCol {
         position: absolute;
         inset: 8px auto 8px auto;
@@ -324,7 +324,6 @@
         border-color: var(--good);
       }
 
-      /* FOOTER */
       .footer {
         display: flex;
         align-items: center;
@@ -358,7 +357,6 @@
         white-space: nowrap;
       }
 
-      /* CLUES (sidebar) */
       aside.clues.card {
         width: 100%;
         max-width: 300px;
@@ -444,7 +442,6 @@
         min-width: 110px;
       }
 
-      /* MODAL + Confetti + Message */
       .modal {
         position: fixed;
         inset: 0;
@@ -538,14 +535,10 @@
   </head>
   <body>
     <div class="app">
-      <!-- LEFT: GRID -->
       <section class="card" id="leftCard">
         <header>
           <div>
-            <h1>
-              Crossword 20/10 —
-              <span style="color: var(--accent)">PHUNUVIETNAM</span>
-            </h1>
+            <h1>Crossword 20/10</h1>
             <div class="sub">
               Chủ đề 20/10 • Điền chữ <strong>KHÔNG dấu</strong>,
               <strong>KHÔNG cách</strong>.
@@ -577,7 +570,6 @@
         </div>
       </section>
 
-      <!-- RIGHT: CLUES -->
       <aside class="card clues" aria-label="Gợi ý">
         <header>
           <div>
@@ -614,7 +606,6 @@
       </aside>
     </div>
 
-    <!-- Modal -->
     <div
       id="modal"
       class="modal"
@@ -647,17 +638,15 @@
     <div id="confetti" class="confetti" aria-hidden="true"></div>
 
     <script>
-      /* ========= Cấu hình ========= */
       const COLS = 22,
         ROWS = 12,
-        SURPRISE_COL = 10; // 0-based
+        SURPRISE_COL = 10;
       const fold = (s) =>
         s
           .normalize("NFD")
           .replace(/[\u0300-\u036f]/g, "")
           .replace(/đ/gi, "d");
 
-      /* ========= Bộ từ ========= */
       const WORDS = [
         {
           key: 1,
@@ -669,13 +658,13 @@
           key: 2,
           answer: "TRUYENTHONG",
           crossIndex: 7,
-          vi: "👗 Phụ nữ Việt Nam nổi tiếng với tà áo dài, biểu tượng của vẻ đẹp _________ và sự dịu dàng.",
+          vi: "👗 Phụ nữ Việt Nam nổi tiếng với tà áo dài, biểu tượng của nét đẹp _________ và sự dịu dàng.",
         },
         {
           key: 3,
           answer: "ANHHUNG",
           crossIndex: 4,
-          vi: "🧵 Trong lịch sử, phụ nữ Việt Nam luôn gắn liền với hình ảnh “_________, bất khuất, trung hậu, đảm đang” – 8 chữ vàng Bác Hồ tặng.",
+          vi: "🧵 Trong lịch sử, phụ nữ Việt Nam luôn gắn liền với hình ảnh “_________, bất khuất, trung hậu, đảm đang”, đây là 8 chữ vàng Bác Hồ tặng.",
         },
         {
           key: 4,
@@ -733,7 +722,6 @@
         },
       ];
 
-      /* ========= Lưới ========= */
       const grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
       const gridEl = document.getElementById("grid");
       const labelsEl = document.getElementById("rowLabels");
@@ -779,7 +767,6 @@
           const l = document.createElement("div");
           l.className = "rowLbl";
           l.textContent = WORDS[r].key;
-          // BONUS: click số thứ tự để nhảy tới hàng
           l.addEventListener("click", () => {
             setSlide(r);
             focusRow(r);
@@ -815,11 +802,8 @@
               inp.setAttribute("aria-label", `Ô hàng ${r + 1} cột ${c + 1}`);
               inp.addEventListener("input", onType);
               inp.addEventListener("keydown", onNav);
-              // ⇨ Khi focus vào ô bất kỳ, đồng bộ sang gợi ý tương ứng
               inp.addEventListener("focus", () => {
-                if (currentSlide !== r) {
-                  setSlide(r);
-                }
+                if (currentSlide !== r) setSlide(r);
               });
               holder.appendChild(inp);
               cells.push(inp);
@@ -829,7 +813,6 @@
         }
       }
 
-      /* ========= Clue Pager ========= */
       function buildPager() {
         pagerDotsEl.innerHTML = "";
         for (let i = 0; i < WORDS.length; i++) {
@@ -837,7 +820,6 @@
           b.className = "dotbtn";
           b.textContent = i + 1;
           b.setAttribute("aria-label", `Trang gợi ý ${i + 1}`);
-          // ⇨ Click số câu: chuyển slide + focus sang hàng tương ứng
           b.addEventListener("click", () => {
             setSlide(i);
             focusRow(i);
@@ -848,13 +830,12 @@
       }
       function renderSlide(i) {
         const w = WORDS[i];
-        clueSlideEl.innerHTML = `
-                <div class="meta">
-                  <span class="tag">Trang ${i + 1}/${WORDS.length}</span>
-                  <span class="tag">Hàng ${w.key}</span>
-                  <span class="tag">${w.answer.length} ô</span>
-                </div>
-                <div class="text"><strong>Gợi ý:</strong> ${w.vi}</div>`;
+        clueSlideEl.innerHTML = `<div class="meta">
+             <span class="tag">Trang ${i + 1}/${WORDS.length}</span>
+             <span class="tag">Hàng ${w.key}</span>
+             <span class="tag">${w.answer.length} ô</span>
+           </div>
+           <div class="text"><strong>Gợi ý:</strong> ${w.vi}</div>`;
         [...pagerDotsEl.children].forEach((btn, idx) =>
           btn.setAttribute("aria-current", idx === i ? "true" : "false")
         );
@@ -863,7 +844,7 @@
         currentSlide = (i + WORDS.length) % WORDS.length;
         renderSlide(currentSlide);
       }
-      // Nút điều hướng
+
       document
         .getElementById("prevSlide")
         .addEventListener("click", () => setSlide(currentSlide - 1));
@@ -873,10 +854,8 @@
       document
         .getElementById("jumpToRow")
         .addEventListener("click", () => focusRow(currentSlide));
-      // ⇨ Click vào khối gợi ý cũng nhảy đến hàng
       clueSlideEl.addEventListener("click", () => focusRow(currentSlide));
 
-      /* ========= Gợi ý (tiến dần) ========= */
       const hintProgress = Array(ROWS).fill(0);
       document
         .getElementById("hintThis")
@@ -918,7 +897,6 @@
         }
       }
 
-      /* ========= Nhập & Điều hướng ========= */
       function onType(e) {
         const inp = e.target;
         const v = inp.value.toUpperCase().replace(/\s/g, "");
@@ -952,12 +930,8 @@
           e.preventDefault();
           checkAll();
         }
-        if (e.key === "[" || e.key === "PageUp") {
-          setSlide(currentSlide - 1);
-        }
-        if (e.key === "]" || e.key === "PageDown") {
-          setSlide(currentSlide + 1);
-        }
+        if (e.key === "[" || e.key === "PageUp") setSlide(currentSlide - 1);
+        if (e.key === "]" || e.key === "PageDown") setSlide(currentSlide + 1);
       }
       function findRowBounds(row) {
         let left = null,
@@ -1011,7 +985,6 @@
         }
         return { range: [left, right], value: s };
       }
-
       function checkAll() {
         let correctRows = 0;
         for (let r = 0; r < ROWS; r++) {
@@ -1088,7 +1061,6 @@
         }
       }
 
-      /* ========= Auto-fit kích thước ô ========= */
       function fitGrid() {
         const root = document.documentElement;
         const leftCard = document.getElementById("leftCard");
@@ -1128,7 +1100,6 @@
         labelsEl.style.setProperty("--gap", `${gapSmall}px`);
       }
 
-      /* ========= Init ========= */
       layoutWords();
       buildGrid();
       buildRowLabels();
