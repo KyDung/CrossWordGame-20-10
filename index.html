@@ -663,73 +663,73 @@
           key: 1,
           answer: "HOILIENHIEPPHUNU",
           crossIndex: 10,
-          vi: "💐 Ngày 20/10/1930, [_______ ________ ____ ____] chính thức được thành lập.",
+          vi: "💐 Ngày 20/10/1930, ________ chính thức được thành lập.",
         },
         {
           key: 2,
           answer: "TRUYENTHONG",
           crossIndex: 7,
-          vi: "👗 Tà áo dài là biểu tượng của vẻ đẹp gắn với giá trị ________ của phụ nữ Việt.",
+          vi: "👗 Phụ nữ Việt Nam nổi tiếng với tà áo dài, biểu tượng của vẻ đẹp _________ và sự dịu dàng.",
         },
         {
           key: 3,
           answer: "ANHHUNG",
           crossIndex: 4,
-          vi: "🧵 8 chữ vàng: “______, bất khuất, trung hậu, đảm đang”. Điền từ còn thiếu.",
+          vi: "🧵 Trong lịch sử, phụ nữ Việt Nam luôn gắn liền với hình ảnh “_________, bất khuất, trung hậu, đảm đang” – 8 chữ vàng Bác Hồ tặng.",
         },
         {
           key: 4,
           answer: "HAIBATRUNG",
           crossIndex: 8,
-          vi: "🪶 ________ là biểu tượng sớm cho tinh thần đấu tranh của phụ nữ Việt.",
+          vi: "🪶 ________ là biểu tượng sớm cho tinh thần đấu tranh của phụ nữ Việt - Hai bà là những người đứng đầu các cuộc khởi nghĩa chống ách đô hộ năm 40 sau Công nguyên..",
         },
         {
           key: 5,
           answer: "NGAYPHUNUVIETNAM",
           crossIndex: 6,
-          vi: "📅 20/10 hằng năm là ________ (không dấu) tôn vinh vai trò, đóng góp của phụ nữ.",
+          vi: "📅 Ngày 20/10 hàng năm được chọn làm ________, tôn vinh vai trò, đóng góp của phụ nữ.",
         },
         {
           key: 6,
           answer: "VANHOC",
           crossIndex: 0,
-          vi: "🪔 Trong ______, hình ảnh người phụ nữ được ca ngợi qua Truyen Kieu, Vo Nhat, Vo Chong A Phu…",
+          vi: "🪔 Trong lĩnh vực ______, hình ảnh người phụ nữ được ca ngợi qua các tác phẩm như Truyện Kiều, Vợ nhặt, Vợ chồng A Phủ…",
         },
         {
           key: 7,
           answer: "KHANGCHIEN",
           crossIndex: 7,
-          vi: "🧡 Phong trào “Ba đảm đang” xuất hiện trong ________; phụ nữ vừa đảm việc nước, việc nhà, chăm lo hậu phương.",
+          vi: "🧡 Phụ nữ Việt Nam là những người đầu tiên khởi xướng phong trào “Ba đảm đang” trong _________ chống mỹ: đảm việc nước, việc nhà, và chăm lo hậu phương.",
         },
         {
           key: 8,
           answer: "NGUYENTHIBINH",
           crossIndex: 4,
-          vi: "🕊️ Bà ________ là nữ Bộ trưởng Ngoại giao đầu tiên, người phụ nữ duy nhất ký Hiệp định Paris 1973.",
+          vi: "🕊️ Bà _________  là nữ Bộ trưởng Ngoại giao đầu tiên của Việt Nam và là người phụ nữ duy nhất ký Hiệp định Paris năm 1973.",
         },
         {
           key: 9,
           answer: "BAMEVIETNAMANHHUNG",
           crossIndex: 7,
-          vi: "🧕 Danh hiệu ________ tôn vinh những người mẹ hi sinh vì độc lập dân tộc.",
+          vi: "🧕 _________ là danh hiệu tôn vinh những người mẹ đã hi sinh con, chồng, bản thân cho độc lập dân tộc.",
         },
         {
           key: 10,
           answer: "NGUOIME",
           crossIndex: 0,
-          vi: "🕯️ Hình tượng ________ trong văn học và phim Việt là biểu trưng cho đức hi sinh.",
+          vi: "🕯️Hình tượng _________ trong văn học và phim Việt luôn là nguồn cảm hứng bất tận, biểu trưng cho đức hi sinh.",
         },
         {
           key: 11,
           answer: "HOXUANHUONG",
           crossIndex: 4,
-          vi: "🪶 Nữ sĩ ________ được UNESCO vinh danh Danh nhân văn hóa thế giới (2022).",
+          vi: "🪶 Nữ sĩ ________ được UNESCO vinh danh là Danh nhân văn hóa thế giới năm 2022.",
         },
         {
           key: 12,
           answer: "MAMNON",
           crossIndex: 0,
-          vi: "🎓 Phụ nữ trong giáo dục ______ chiếm trên 95%, nuôi dưỡng thế hệ tương lai.",
+          vi: "🎓 Phụ nữ Việt trong lĩnh vực giáo dục _________ chiếm hơn 95%, giữ vai trò nuôi dưỡng thế hệ tương lai.",
         },
       ];
 
@@ -849,12 +849,12 @@
       function renderSlide(i) {
         const w = WORDS[i];
         clueSlideEl.innerHTML = `
-          <div class="meta">
-            <span class="tag">Trang ${i + 1}/${WORDS.length}</span>
-            <span class="tag">Hàng ${w.key}</span>
-            <span class="tag">${w.answer.length} ô</span>
-          </div>
-          <div class="text"><strong>Gợi ý:</strong> ${w.vi}</div>`;
+                <div class="meta">
+                  <span class="tag">Trang ${i + 1}/${WORDS.length}</span>
+                  <span class="tag">Hàng ${w.key}</span>
+                  <span class="tag">${w.answer.length} ô</span>
+                </div>
+                <div class="text"><strong>Gợi ý:</strong> ${w.vi}</div>`;
         [...pagerDotsEl.children].forEach((btn, idx) =>
           btn.setAttribute("aria-current", idx === i ? "true" : "false")
         );
