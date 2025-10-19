@@ -22,6 +22,10 @@
         --rose1: #ff6fb7;
         --gold1: #ffd54a;
         --gold2: #ffec9e;
+        /* Tông vàng dành riêng cho cột từ khóa */
+        --kw1: #ffdf6e; /* nền chính */
+        --kw2: #ffc94d; /* viền / nhấn */
+        --kw3: #fff4b8; /* highlight trong suốt */
         --cols: 22;
         --rows: 12;
         --size: 40px;
@@ -255,36 +259,51 @@
         }
       }
 
+      /* Cột từ khóa dọc (guide) — làm nổi bật hơn */
       .surpriseCol {
         position: absolute;
         inset: 8px auto 8px auto;
         width: var(--size);
         background: linear-gradient(
           180deg,
-          rgba(255, 213, 74, 0.12),
-          rgba(255, 213, 74, 0.05)
+          rgba(255, 213, 74, 0.18),
+          rgba(255, 213, 74, 0.08)
         );
-        border-left: 2px dashed rgba(255, 213, 74, 0.55);
-        border-right: 2px dashed rgba(255, 213, 74, 0.55);
+        border-left: 2px dashed rgba(255, 213, 74, 0.7);
+        border-right: 2px dashed rgba(255, 213, 74, 0.7);
         pointer-events: none;
         mix-blend-mode: screen;
         border-radius: 8px;
+        box-shadow: 0 0 12px rgba(255, 213, 74, 0.25),
+          inset 0 0 14px rgba(255, 236, 158, 0.22);
+        animation: kwGlow 2.8s ease-in-out infinite;
       }
+
+      /* Ô thuộc cột từ khóa — NỔI BẬT HƠN (chỉ CSS, không đổi cơ chế) */
       .cell.keywordCol {
         background: radial-gradient(
-            120% 120% at 50% -20%,
-            rgba(255, 236, 158, 0.22),
+            140% 120% at 50% -30%,
+            rgba(255, 244, 184, 0.35),
             transparent 60%
           ),
           linear-gradient(
             180deg,
-            rgba(255, 213, 74, 0.12),
-            rgba(255, 213, 74, 0.02)
+            rgba(255, 217, 120, 0.25),
+            rgba(255, 217, 120, 0.05)
+          ),
+          repeating-linear-gradient(
+            45deg,
+            rgba(255, 236, 158, 0.2) 0 6px,
+            rgba(255, 236, 158, 0.05) 6px 12px
           ),
           var(--cell);
-        border-color: var(--gold1);
-        box-shadow: inset 0 0 0 1px rgba(255, 236, 158, 0.25),
-          0 0 0 1px rgba(255, 213, 74, 0.25), 0 6px 18px rgba(255, 213, 74, 0.1);
+        border-color: var(--kw2);
+        box-shadow: inset 0 0 0 1px rgba(255, 236, 158, 0.35),
+          0 0 0 1px rgba(255, 205, 74, 0.28),
+          0 8px 22px rgba(255, 213, 74, 0.16);
+        position: relative;
+        isolation: isolate;
+        animation: kwGlow 2.8s ease-in-out infinite;
       }
       .cell.keywordCol::after {
         content: "";
@@ -293,35 +312,138 @@
         background: linear-gradient(
           90deg,
           transparent,
-          rgba(255, 255, 255, 0.14),
+          rgba(255, 255, 255, 0.16),
           transparent
         );
-        transform: translateX(-100%);
+        transform: translateX(-120%);
         animation: sweep 2.6s ease-in-out infinite;
+        pointer-events: none;
+      }
+      .cell.keywordCol::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.18),
+          transparent 60%
+        );
+        mix-blend-mode: screen;
         pointer-events: none;
       }
       @keyframes sweep {
         0% {
-          transform: translateX(-120%);
+          transform: translateX(-130%);
         }
         50%,
         100% {
-          transform: translateX(120%);
+          transform: translateX(130%);
+        }
+      }
+      @keyframes kwGlow {
+        0%,
+        100% {
+          box-shadow: inset 0 0 0 1px rgba(255, 236, 158, 0.35),
+            0 0 0 1px rgba(255, 205, 74, 0.28),
+            0 6px 18px rgba(255, 213, 74, 0.14);
+        }
+        50% {
+          box-shadow: inset 0 0 0 1px rgba(255, 236, 158, 0.48),
+            0 0 0 1px rgba(255, 205, 74, 0.38),
+            0 10px 26px rgba(255, 213, 74, 0.22);
         }
       }
       .cell.keywordCol:focus-within {
         border-color: var(--gold2);
-        box-shadow: 0 0 0 2px rgba(255, 236, 158, 0.35) inset,
-          0 6px 18px rgba(255, 213, 74, 0.18);
-      }
-      .cell.keywordCol.correct {
-        background: linear-gradient(
-            180deg,
-            rgba(43, 217, 153, 0.2),
-            rgba(43, 217, 153, 0.05)
+        box-shadow: 0 0 0 2px rgba(255, 236, 158, 0.45) inset,
+          0 12px 26px rgba(255, 213, 74, 0.22);
+        background: radial-gradient(
+            160% 140% at 50% -40%,
+            rgba(255, 244, 184, 0.45),
+            transparent 60%
           ),
-          rgba(255, 213, 74, 0.06);
+          linear-gradient(
+            180deg,
+            rgba(255, 217, 120, 0.32),
+            rgba(255, 217, 120, 0.08)
+          ),
+          repeating-linear-gradient(
+            45deg,
+            rgba(255, 236, 158, 0.25) 0 6px,
+            rgba(255, 236, 158, 0.06) 6px 12px
+          ),
+          var(--cell);
+      }
+
+      .cell.keywordCol.correct {
+        background: radial-gradient(
+            140% 120% at 50% -30%,
+            rgba(255, 247, 189, 0.55),
+            transparent 62%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(255, 233, 128, 0.42),
+            rgba(255, 217, 120, 0.12)
+          ),
+          repeating-linear-gradient(
+            45deg,
+            rgba(255, 255, 200, 0.32) 0 6px,
+            rgba(255, 233, 140, 0.1) 6px 12px
+          ),
+          var(--cell);
         border-color: var(--good);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 200, 0.45),
+          0 0 0 1px rgba(43, 217, 153, 0.35),
+          0 10px 28px rgba(255, 220, 120, 0.24),
+          0 0 22px rgba(43, 217, 153, 0.22);
+        animation: kwWinPulse 1.6s ease-in-out infinite;
+      }
+      .cell.keywordCol.correct input {
+        color: #1b1700;
+        text-shadow: 0 0 1px rgba(255, 255, 255, 0.35);
+      }
+      .cell.keywordCol.correct::after {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.24),
+          transparent
+        );
+        animation: sweepFast 1.8s ease-in-out infinite;
+      }
+      .cell.keywordCol.correct::before {
+        background: radial-gradient(
+            60% 60% at 50% 0%,
+            rgba(255, 255, 220, 0.45),
+            transparent 70%
+          ),
+          linear-gradient(180deg, rgba(43, 217, 153, 0.18), transparent 60%);
+        mix-blend-mode: screen;
+      }
+      @keyframes sweepFast {
+        0% {
+          transform: translateX(-140%);
+        }
+        50%,
+        100% {
+          transform: translateX(140%);
+        }
+      }
+      @keyframes kwWinPulse {
+        0%,
+        100% {
+          box-shadow: inset 0 0 0 1px rgba(255, 255, 200, 0.45),
+            0 0 0 1px rgba(43, 217, 153, 0.35),
+            0 8px 22px rgba(255, 220, 120, 0.2),
+            0 0 18px rgba(43, 217, 153, 0.16);
+        }
+        50% {
+          box-shadow: inset 0 0 0 1px rgba(255, 255, 220, 0.65),
+            0 0 0 1px rgba(43, 217, 153, 0.55),
+            0 14px 32px rgba(255, 220, 120, 0.32),
+            0 0 28px rgba(43, 217, 153, 0.28);
+        }
       }
 
       .footer {
@@ -637,6 +759,13 @@
     </div>
     <div id="confetti" class="confetti" aria-hidden="true"></div>
 
+    <!-- ====== ÂM THANH (chỉ thêm thẻ audio, không đổi cơ chế/text) ====== -->
+    <!-- Đổi đường dẫn 3 file mp3 ngay tại đây cho phù hợp dự án của bạn -->
+    <audio id="bgm" src="bgm.mp3" preload="auto" loop></audio>
+    <audio id="sfxOk" src="correct.mp3" preload="auto"></audio>
+    <audio id="sfxBad" src="wrong.mp3" preload="auto"></audio>
+    <!-- ================================================================ -->
+
     <script>
       const COLS = 22,
         ROWS = 12,
@@ -652,25 +781,25 @@
           key: 1,
           answer: "HOILIENHIEPPHUNU",
           crossIndex: 10,
-          vi: "💐 Ngày 20/10/1930, ________ chính thức được thành lập.",
+          vi: "💐 _________ là tổ chức chính trị-xã hội đại diện cho quyền và lợi ích hợp pháp, chính đáng, thúc đẩy sự bình đẳng và phát triển toàn diện của phụ nữ. (16 ô).",
         },
         {
           key: 2,
           answer: "TRUYENTHONG",
           crossIndex: 7,
-          vi: "👗 Phụ nữ Việt Nam nổi tiếng với tà áo dài, biểu tượng của nét đẹp _________ và sự dịu dàng.",
+          vi: "👗  Phụ nữ Việt Nam nổi tiếng với tà áo dài, biểu tượng của nét đẹp _________ và sự dịu dàng. (11 ô)",
         },
         {
           key: 3,
           answer: "ANHHUNG",
           crossIndex: 4,
-          vi: "🧵 Trong lịch sử, phụ nữ Việt Nam luôn gắn liền với hình ảnh “_________, bất khuất, trung hậu, đảm đang”, đây là 8 chữ vàng Bác Hồ tặng.",
+          vi: "🧵 Trong lịch sử, phụ nữ Việt Nam luôn gắn liền với hình ảnh “_________, bất khuất, trung hậu, đảm đang”,  đây là 8 chữ vàng Bác Hồ trao tặng, bức trướng thêu tám chữ vàng được Bác Hồ gửi tặng vào ngày 8 tháng 3 năm 1965, nhân kỷ niệm 55 năm Ngày Quốc tế Phụ nữ. (7 ô)",
         },
         {
           key: 4,
           answer: "HAIBATRUNG",
           crossIndex: 8,
-          vi: "🪶 ________ là biểu tượng tiên phong cho tinh thần đấu tranh của phụ nữ Việt - Hai bà là những người đứng đầu các cuộc khởi nghĩa chống ách đô hộ năm 40 sau Công nguyên..",
+          vi: "🪶 _________ là biểu tượng đầu tiên cho tinh thần đấu tranh của phụ nữ Việt. Hai bà là những người đứng đầu các cuộc khởi nghĩa chống ách đô hộ những năm 40 - 43. (10 ô)",
         },
         {
           key: 5,
@@ -682,13 +811,13 @@
           key: 6,
           answer: "VANHOC",
           crossIndex: 0,
-          vi: "🪔 Trong lĩnh vực ______, hình ảnh người phụ nữ được ca ngợi qua các tác phẩm như Truyện Kiều, Vợ nhặt, Vợ chồng A Phủ…",
+          vi: "🪔 Trong lĩnh vực _________, hình ảnh người phụ nữ được ca ngợi qua các tác phẩm như Truyện Kiều, Vợ nhặt, Vợ chồng A Phủ… (6 ô)",
         },
         {
           key: 7,
           answer: "KHANGCHIEN",
           crossIndex: 7,
-          vi: "🧡 Phụ nữ Việt Nam là những người đầu tiên khởi xướng phong trào “Ba đảm đang” trong _________ chống mỹ: đảm việc nước, việc nhà, và chăm lo hậu phương.",
+          vi: "🧡 Phụ nữ Việt Nam là những người đầu tiên khởi xướng phong trào “Ba đảm đang” trong _________ chống mỹ: đảm việc nước, việc nhà, và chăm lo hậu phương. (10 ô)",
         },
         {
           key: 8,
@@ -706,19 +835,19 @@
           key: 10,
           answer: "NGUOIME",
           crossIndex: 0,
-          vi: "🕯️Hình tượng _________ trong văn học và phim Việt luôn là nguồn cảm hứng bất tận, biểu trưng cho đức hi sinh.",
+          vi: "🕯️Hình tượng _________ trong văn học và phim Việt luôn là nguồn cảm hứng bất tận, biểu trưng tình thương, đức hi sinh. (7 ô)",
         },
         {
           key: 11,
           answer: "HOXUANHUONG",
           crossIndex: 4,
-          vi: "🪶 Nữ sĩ ________ được UNESCO vinh danh là Danh nhân văn hóa thế giới năm 2022.",
+          vi: "🪶 Nữ sĩ _________  còn được gọi là “Bà chúa thơ Nôm”, bà được UNESCO vinh danh là Danh nhân văn hóa thế giới năm 2022. (11 ô)",
         },
         {
           key: 12,
           answer: "MAMNON",
           crossIndex: 0,
-          vi: "🎓 Phụ nữ Việt trong lĩnh vực giáo dục _________ chiếm hơn 95%, giữ vai trò nuôi dưỡng thế hệ tương lai.",
+          vi: "🎓 Giáo dục _______ là một lĩnh vực đòi hỏi sự thấu cảm, tính kiên trì, yêu thương trẻ nhỏ, tại Việt Nam phụ nữ luôn là lực lượng chủ đạo của ngành này. (6 ô)",
         },
       ];
 
@@ -732,6 +861,45 @@
       const cells = [];
       let startTime = Date.now();
       let currentSlide = 0;
+
+      /* ===== Âm thanh: cấu hình & khởi tạo ===== */
+      const bgm = document.getElementById("bgm");
+      const sfxOk = document.getElementById("sfxOk");
+      const sfxBad = document.getElementById("sfxBad");
+
+      // Volume gợi ý: chỉnh nếu cần
+      bgm.volume = 0.35;
+      sfxOk.volume = 0.6;
+      sfxBad.volume = 0.6;
+
+      // Tự phát nhạc nền sau tương tác đầu tiên (tránh chặn autoplay)
+      let audioArmed = false;
+      function armAudioOnce() {
+        if (audioArmed) return;
+        audioArmed = true;
+        bgm.play().catch(() => {}); // nếu trình duyệt chặn, sẽ phát khi có tương tác tiếp theo
+        document.removeEventListener("pointerdown", armAudioOnce);
+        document.removeEventListener("keydown", armAudioOnce);
+      }
+      document.addEventListener("pointerdown", armAudioOnce, { once: true });
+      document.addEventListener("keydown", armAudioOnce, { once: true });
+
+      // Cờ để biết Enter vừa được dùng để kiểm tra hàng nào
+      let enterCheckRow = null;
+
+      function playOk() {
+        try {
+          sfxOk.currentTime = 0;
+          sfxOk.play().catch(() => {});
+        } catch (e) {}
+      }
+      function playBad() {
+        try {
+          sfxBad.currentTime = 0;
+          sfxBad.play().catch(() => {});
+        } catch (e) {}
+      }
+      /* ========================================= */
 
       function layoutWords() {
         WORDS.forEach((w, rIndex) => {
@@ -831,11 +999,15 @@
       function renderSlide(i) {
         const w = WORDS[i];
         clueSlideEl.innerHTML = `<div class="meta">
-             <span class="tag">Trang ${i + 1}/${WORDS.length}</span>
-             <span class="tag">Hàng ${w.key}</span>
-             <span class="tag">${w.answer.length} ô</span>
-           </div>
-           <div class="text"><strong>Gợi ý:</strong> ${w.vi}</div>`;
+                               <span class="tag">Trang ${i + 1}/${
+          WORDS.length
+        }</span>
+                               <span class="tag">Hàng ${w.key}</span>
+                               <span class="tag">${w.answer.length} ô</span>
+                             </div>
+                             <div class="text"><strong>Gợi ý:</strong> ${
+                               w.vi
+                             }</div>`;
         [...pagerDotsEl.children].forEach((btn, idx) =>
           btn.setAttribute("aria-current", idx === i ? "true" : "false")
         );
@@ -922,17 +1094,24 @@
           e.preventDefault();
           step(r, c, 1, 0);
         }
+
         if (e.key === "Backspace" && !e.target.value) {
           e.preventDefault();
           move(e.target, "prev", true);
         }
+
+        // Khi nhấn Enter: đánh dấu hàng hiện tại để phát âm thanh theo đúng/sai
         if (e.key === "Enter") {
           e.preventDefault();
+          enterCheckRow = r; // hàng đang focus
           checkAll();
+          enterCheckRow = null;
         }
+
         if (e.key === "[" || e.key === "PageUp") setSlide(currentSlide - 1);
         if (e.key === "]" || e.key === "PageDown") setSlide(currentSlide + 1);
       }
+
       function findRowBounds(row) {
         let left = null,
           right = null;
@@ -985,15 +1164,30 @@
         }
         return { range: [left, right], value: s };
       }
+
+      function rowHasAnyInput(row, range) {
+        for (let c = range[0]; c <= range[1]; c++) {
+          const cell = getCell(row, c);
+          if (cell && cell.value) return true;
+        }
+        return false;
+      }
+
       function checkAll() {
         let correctRows = 0;
+        let shouldPlayOk = false;
+        let shouldPlayBad = false;
+
         for (let r = 0; r < ROWS; r++) {
           const w = WORDS[r];
           const { range, value } = collectRow(r);
           if (range[0] == null) continue;
+
           const attempt = fold(value).replace(/\s/g, "").toUpperCase();
           const target = fold(w.answer).toUpperCase();
           const ok = attempt.length === w.answer.length && attempt === target;
+
+          // cập nhật trạng thái cell
           for (let c = range[0]; c <= range[1]; c++) {
             const cell = getCell(r, c);
             if (!cell) continue;
@@ -1001,8 +1195,23 @@
             holder.classList.remove("wrong", "correct");
             if (cell.value) holder.classList.add(ok ? "correct" : "wrong");
           }
+
           if (ok) correctRows++;
+
+          // Nếu Enter vừa dùng để kiểm tra hàng r, phát âm thanh theo ok/sai
+          if (enterCheckRow === r) {
+            if (ok) {
+              shouldPlayOk = true;
+            } else if (rowHasAnyInput(r, range)) {
+              shouldPlayBad = true;
+            }
+          }
         }
+
+        // Phát âm thanh ngoài vòng lặp để tránh phát nhiều lần
+        if (shouldPlayOk) playOk();
+        else if (shouldPlayBad) playBad();
+
         statusPill.textContent = `${correctRows}/${ROWS} hàng đúng`;
         barEl.style.width = `${Math.round((100 * correctRows) / ROWS)}%`;
         if (correctRows === ROWS) {
@@ -1109,13 +1318,36 @@
       window.addEventListener("resize", fitGrid);
 
       const timerId = setInterval(tickTimer, 1000);
-      document.getElementById("checkBtn").addEventListener("click", checkAll);
+
+      // Giữ nguyên hành vi nút "Kiểm tra" nhưng bổ sung cờ để phát âm:
+      document.getElementById("checkBtn").addEventListener("click", () => {
+        // nếu đang focus vào một ô, coi đó là hàng cần phát âm; nếu không lấy currentSlide
+        const active = document.activeElement;
+        if (
+          active &&
+          active.tagName === "INPUT" &&
+          active.dataset.row != null
+        ) {
+          enterCheckRow = +active.dataset.row;
+        } else {
+          enterCheckRow = currentSlide;
+        }
+        checkAll();
+        enterCheckRow = null;
+      });
+
       document.getElementById("resetBtn").addEventListener("click", resetGame);
       document
         .getElementById("closeModal")
         .addEventListener("click", closeModal);
+
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && !e.target.matches("input")) checkAll();
+        if (e.key === "Enter" && !e.target.matches("input")) {
+          // Nhấn Enter ngoài ô sẽ kiểm tra hàng hiện tại (currentSlide)
+          enterCheckRow = currentSlide;
+          checkAll();
+          enterCheckRow = null;
+        }
       });
 
       setTimeout(() => {
